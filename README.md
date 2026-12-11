@@ -61,18 +61,18 @@ python seed_demo.py --clear
 
 ## 技术要点
 
-- **三层分离**：界面层（`ui/`）不写 SQL，数据层（`database.py`）不引用界面，业务规则集中在 `auth.py`。
-- **数据库三张表**：`users`、`categories`、`records`，账单通过 `user_id`、`category_id` 两个外键关联；`records` 上建有 `(user_id, day)` 与 `(user_id, category_id)` 索引。
+- **三层分离**：界面层（ui 目录）不写 SQL，数据层（database.py）不引用界面，业务规则集中在 auth.py。
+- **数据库三张表**：用户表 users、分类表 categories、账单表 records，账单通过 user_id、category_id 两个外键关联；records 表上建有「用户 + 日期」「用户 + 分类」两个索引。
 - **密码安全**：不存明文，PBKDF2-SHA256 加 16 字节随机盐、迭代 12 万次后存哈希。
 - **防注入**：所有 SQL 使用参数化查询，条件查询用「固定片段拼接 + 参数列表」。
-- **图表零依赖**：不用 matplotlib，直接用 tkinter Canvas 的 `create_arc`、`create_rectangle` 绘制，绑定 `<Configure>` 事件自适应重绘。
+- **图表零依赖**：不用 matplotlib，直接用 tkinter Canvas 的 create_arc、create_rectangle 绘制，绑定 Configure 事件自适应重绘。
 
 ## 说明
 
-- 数据全部保存在 `data/小账本.db`，删除该文件即可清空数据重新开始。
+- 数据全部保存在 data/小账本.db 文件里，删除这个文件即可清空数据重新开始。
 - 演示账号数据为随机生成的模拟账单，不涉及任何真实个人信息。
 
 ## 课程信息
 
 - 课程：Python 程序设计
-- 设计报告：`docs/课程报告.docx`
+- 设计报告：docs 目录下的「课程报告.docx」
